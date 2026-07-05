@@ -1,0 +1,9 @@
+backend/instance/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/__pycache__/
+backend/**/__pycache__/
+backend/venv/
+*.pyc
+.env
+node_modules/

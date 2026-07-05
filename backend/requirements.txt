@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Flask-JWT-Extended
+Flask-Cors
+gunicorn
+PyMySQL
+psycopg2-binary
+pdfplumber
+python-docx
+spacy
+scikit-learn
+Werkzeug

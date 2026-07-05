@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentMatch App</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="brand-mark">TM</span>
+        <div>
+          <h1>TalentMatch</h1>
+          <p id="sessionText">Sign in to manage jobs, resumes, and matches.</p>
+        </div>
+      </div>
+      <div class="session-actions">
+        <a class="hero-button ghost" href="index.html">Back Home</a>
+        <button id="logoutBtn" class="ghost hidden" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="authView" class="panel auth-panel">
+        <div class="auth-intro">
+          <span class="eyebrow">Welcome</span>
+          <h2>Secure your next hire or opportunity</h2>
+          <p>Login or register to post jobs, upload resumes, discover stronger matches, and track every application step.</p>
+        </div>
+
+        <div class="auth-switch">
+          <button class="auth-tab active" type="button" data-form="login">Login</button>
+          <button class="auth-tab" type="button" data-form="register">Register</button>
+        </div>
+
+        <div class="auth-cards">
+          <form id="loginForm" class="card auth-card">
+            <div class="card-icon">IN</div>
+            <span class="eyebrow">Login</span>
+            <h3>Recruiter or applicant</h3>
+            <label>Email<input name="email" type="email" required></label>
+            <label>Password<input name="password" type="password" required></label>
+            <button type="submit">Login</button>
+          </form>
+
+          <form id="registerForm" class="card auth-card hidden">
+            <div class="card-icon">UP</div>
+            <span class="eyebrow">Register</span>
+            <h3>Create your account</h3>
+            <label>Name<input name="name" required></label>
+            <label>Email<input name="email" type="email" required></label>
+            <label>Password<input name="password" type="password" required></label>
+            <label>Role
+              <select name="role" required>
+                <option value="candidate">Applicant</option>
+                <option value="recruiter">Recruiter</option>
+              </select>
+            </label>
+            <button type="submit">Create account</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="appView" class="hidden">
+        <div class="dashboard-shell">
+          <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+              <span class="brand-mark">TM</span>
+              <div>
+                <h2>TalentMatch</h2>
+                <p>Resume screening dashboard</p>
+              </div>
+            </div>
+
+            <nav class="sidebar-nav">
+              <button class="sidebar-link active" type="button" data-section="dashboard">
+                <span class="nav-icon">01</span>
+                <span class="nav-text">Dashboard</span>
+              </button>
+              <button class="sidebar-link" type="button" data-section="jobs">
+                <span class="nav-icon">02</span>
+                <span class="nav-text">Job Postings</span>
+              </button>
+              <button
+                class="sidebar-link"
+                type="button"
+                data-section="candidates"
+                data-role-label-recruiter="Candidates"
+                data-role-label-candidate="Resume"
+              >
+                <span class="nav-icon">03</span>
+                <span class="nav-text">Candidates</span>
+              </button>
+              <button class="sidebar-link recruiter-only" type="button" data-section="analytics">
+                <span class="nav-icon">04</span>
+                <span class="nav-text">Analytics</span>
+              </button>
+              <button class="sidebar-link candidate-only" type="button" data-section="applications">
+                <span class="nav-icon">04</span>
+                <span class="nav-text">Applications</span>
+              </button>
+              <button class="sidebar-link" type="button" data-section="settings">
+                <span class="nav-icon">05</span>
+                <span class="nav-text">Settings</span>
+              </button>
+            </nav>
+
+            <div class="sidebar-stats">
+              <div>
+                <span>Active posts</span>
+                <strong id="metricJobsSidebar">0</strong>
+              </div>
+              <div>
+                <span>Applications</span>
+                <strong id="metricApplicationsSidebar">0</strong>
+              </div>
+            </div>
+          </aside>
+
+          <div class="dashboard-main">
+            <div class="dashboard-topbar">
+              <div class="search-box">
+                <span>Search</span>
+                <input placeholder="Search candidates, jobs, or skills" aria-label="Search" />
+              </div>
+              <div class="profile-pill">
+                <span id="profileInitials">TM</span>
+                <div>
+                  <strong id="profileName">TalentMatch</strong>
+                  <span id="profileRole">Recruiter</span>
+                </div>
+              </div>
+            </div>
+
+            <section id="dashboardSection" class="dashboard-overview content-section">
+              <div class="dashboard-header">
+                <div>
+                  <span class="eyebrow">Dashboard</span>
+                  <h2>Hiring overview</h2>
+                  <p>Track open jobs, applications, and match quality from a single responsive workspace.</p>
+                </div>
+                <button id="newJobBtn" class="ghost recruiter-only" type="button">New Job</button>
+              </div>
+
+              <div class="dashboard-metrics">
+                <article class="dashboard-card">
+                  <span>Active jobs</span>
+                  <strong id="metricJobs">0</strong>
+                </article>
+                <article class="dashboard-card">
+                  <span>Total applications</span>
+                  <strong id="metricApplications">0</strong>
+                </article>
+                <article class="dashboard-card">
+                  <span>Top match</span>
+                  <strong id="metricTopMatch">0%</strong>
+                </article>
+                <article class="dashboard-card">
+                  <span>Screening progress</span>
+                  <strong id="metricProgress">0%</strong>
+                </article>
+              </div>
+
+              <div class="dashboard-panels grid two">
+                <div class="panel">
+                  <h3>Recent applications</h3>
+                  <div id="dashboardApplications" class="stack muted">No application data yet.</div>
+                </div>
+                <div class="panel recruiter-only">
+                  <h3>Top candidates</h3>
+                  <div id="dashboardCandidates" class="stack muted">No candidates yet.</div>
+                </div>
+              </div>
+            </section>
+
+            <section id="jobsSection" class="content-section hidden">
+              <div class="grid two recruiter-only">
+                <form id="jobForm" class="panel">
+                  <h2>Post Job</h2>
+                  <label>Title<input name="title" required></label>
+                  <label>Required Skills<input name="required_skills" placeholder="Python, Flask, SQL"></label>
+                  <label>Description<textarea name="description" rows="6" required></textarea></label>
+                  <button type="submit">Publish Job</button>
+                </form>
+                <div class="panel">
+                  <h2>Quick Review</h2>
+                  <p class="muted">Use Review Applicants on any job card to open the detailed applicant review panel.</p>
+                </div>
+              </div>
+
+              <div class="section-head">
+                <h2>Open Jobs</h2>
+                <button id="refreshJobsBtn" class="ghost" type="button">Refresh</button>
+              </div>
+              <div id="jobsList" class="cards"></div>
+            </section>
+
+            <section id="candidatesSection" class="content-section hidden">
+              <div class="grid two">
+                <form id="resumeForm" class="panel candidate-only">
+                  <h2>Upload Resume</h2>
+                  <label>PDF or DOCX<input name="resume" type="file" accept=".pdf,.docx" required></label>
+                  <button type="submit">Upload Resume</button>
+                </form>
+                <div class="panel">
+                  <h2>Latest Resume</h2>
+                  <div id="resumeDetails" class="stack muted">No resume loaded.</div>
+                </div>
+              </div>
+
+              <div class="panel recruiter-only">
+                <div class="section-head">
+                  <h2>Top Candidates</h2>
+                </div>
+                <div id="candidatesList" class="cards"></div>
+              </div>
+            </section>
+
+            <section id="analyticsSection" class="content-section hidden recruiter-only">
+              <div class="dashboard-metrics">
+                <article class="dashboard-card">
+                  <span>Active jobs</span>
+                  <strong id="analyticsJobs">0</strong>
+                </article>
+                <article class="dashboard-card">
+                  <span>Total applications</span>
+                  <strong id="analyticsApplications">0</strong>
+                </article>
+                <article class="dashboard-card">
+                  <span>Top match</span>
+                  <strong id="analyticsTopMatch">0%</strong>
+                </article>
+                <article class="dashboard-card">
+                  <span>Reviewed</span>
+                  <strong id="analyticsReviewed">0</strong>
+                </article>
+              </div>
+
+              <div class="grid two">
+                <div class="panel">
+                  <h2>Application Activity</h2>
+                  <div id="analyticsList" class="cards"></div>
+                </div>
+                <div class="panel">
+                  <h2>Applicant Review</h2>
+                  <div id="reviewList" class="stack muted">Open Job Postings and choose Review Applicants for a role.</div>
+                </div>
+              </div>
+            </section>
+
+            <section id="applicationsSection" class="content-section hidden candidate-only">
+              <div class="section-head">
+                <h2>My Applications</h2>
+                <button id="refreshApplicationsBtn" class="ghost" type="button">Refresh</button>
+              </div>
+              <div id="applicationsList" class="cards"></div>
+            </section>
+
+            <section id="settingsSection" class="content-section hidden">
+              <div class="grid two">
+                <div class="panel">
+                  <h2>Account</h2>
+                  <div class="stack">
+                    <div class="settings-row">
+                      <span>Name</span>
+                      <strong id="settingsName">-</strong>
+                    </div>
+                    <div class="settings-row">
+                      <span>Role</span>
+                      <strong id="settingsRole">-</strong>
+                    </div>
+                    <div class="settings-row">
+                      <span>User ID</span>
+                      <strong id="settingsUserId">-</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel">
+                  <h2>Session</h2>
+                  <p class="muted">Use this section to safely end the current session and return to the login screen.</p>
+                  <button id="settingsLogoutBtn" class="ghost" type="button">Logout</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
