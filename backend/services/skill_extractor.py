@@ -32,8 +32,8 @@ def get_nlp_and_matcher():
         _nlp = spacy.load("en_core_web_sm", disable=["ner", "parser"])
     except OSError:
         try:
-            import spacy.cli
-            spacy.cli.download("en_core_web_sm")
+            import spacy.cli as spacy_cli
+            spacy_cli.download("en_core_web_sm")
             _nlp = spacy.load("en_core_web_sm", disable=["ner", "parser"])
         except Exception:
             _nlp = None
